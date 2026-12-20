@@ -1,0 +1,86 @@
+[
+ {
+  "ts": 1796461212.3,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-101",
+  "worker": "w1"
+ },
+ {
+  "ts": 1796461219.21,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-102",
+  "worker": "w2"
+ },
+ {
+  "ts": 1796461227.15,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-103",
+  "worker": "w3"
+ },
+ {
+  "ts": 1796461227.4,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-104",
+  "worker": "w1"
+ },
+ {
+  "ts": 1796461236.4,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-105",
+  "worker": "w2"
+ },
+ {
+  "ts": 1796461241.0,
+  "evt": "GC_PAUSE",
+  "req": null,
+  "worker": "w3"
+ },
+ {
+  "ts": 1796461245.25,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-106",
+  "worker": "w1"
+ },
+ {
+  "ts": 1796461253.5,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-107",
+  "worker": "w2"
+ },
+ {
+  "ts": 1796461262.18,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-108",
+  "worker": "w3"
+ },
+ {
+  "ts": 1796461270.32,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-109",
+  "worker": "w1"
+ },
+ {
+  "ts": 1796461270.66,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-110",
+  "worker": "w2"
+ },
+ {
+  "ts": 1796461309.35,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-111",
+  "worker": "w3"
+ },
+ {
+  "ts": 1796461312.0,
+  "evt": "GC_PAUSE",
+  "req": null,
+  "worker": "w1"
+ },
+ {
+  "ts": 1796461317.2,
+  "evt": "REQUEST_HANDLED",
+  "req": "REQ-112",
+  "worker": "w2"
+ }
+]

@@ -1,0 +1,178 @@
+{
+ "max_latency_ms": 1500,
+ "quarantined_records": [
+  "app:12",
+  "app:13",
+  "app:14",
+  "db:8"
+ ],
+ "note": "Expected classes come from an independent LP over the generator's observed times; true_order comes from the generator's hidden true times.",
+ "states": {
+  "S0_full": {
+   "quarantine": [],
+   "expected": "INFEASIBLE"
+  },
+  "S1_typo_only_present": {
+   "quarantine": [
+    "app:12",
+    "app:13",
+    "app:14"
+   ],
+   "expected": "INFEASIBLE",
+   "single_record_fixes": [
+    "db:8"
+   ]
+  },
+  "S2_step_only_present": {
+   "quarantine": [
+    "db:8"
+   ],
+   "expected": "INFEASIBLE",
+   "possible_clock_step_between": [
+    [
+     "REQ-110",
+     "REQ-111"
+    ]
+   ]
+  },
+  "S3_clean": {
+   "quarantine": [
+    "app:12",
+    "app:13",
+    "app:14",
+    "db:8"
+   ],
+   "expected": "FEASIBLE"
+  }
+ },
+ "true_offsets_ms": {
+  "web": 0,
+  "app": 12000,
+  "db": 45000,
+  "edge": -20000,
+  "vpn": 7000
+ },
+ "claims": [
+  {
+   "label": "Same clock: web receives REQ-101 then responds",
+   "intent": "SETTLED",
+   "e1": "web:1",
+   "e2": "web:2",
+   "expected_class": "SETTLED",
+   "expected_order": "e1<e2",
+   "true_order": "e1<e2",
+   "naive_observed_order": "e1<e2",
+   "naive_is_correct": true
+  },
+  {
+   "label": "Anchored hop: web receives REQ-102, app handles REQ-102",
+   "intent": "SETTLED",
+   "e1": "web:4",
+   "e2": "app:2",
+   "expected_class": "SETTLED",
+   "expected_order": "e1<e2",
+   "true_order": "e1<e2",
+   "naive_observed_order": "e1<e2",
+   "naive_is_correct": true
+  },
+  {
+   "label": "Naive order WRONG but provable: app handles REQ-105 vs web receives REQ-106",
+   "intent": "SETTLED",
+   "e1": "web:13",
+   "e2": "app:5",
+   "expected_class": "SETTLED",
+   "expected_order": "e2<e1",
+   "true_order": "e2<e1",
+   "naive_observed_order": "e1<e2",
+   "naive_is_correct": false
+  },
+  {
+   "label": "Overlapping requests: app handles REQ-103 vs web receives REQ-104",
+   "intent": "CONTESTED",
+   "e1": "app:3",
+   "e2": "web:7",
+   "expected_class": "CONTESTED",
+   "expected_order": null,
+   "true_order": "e1<e2",
+   "naive_observed_order": "e2<e1",
+   "naive_is_correct": false
+  },
+  {
+   "label": "Overlapping requests: web receives REQ-110 vs db finishes REQ-109",
+   "intent": "CONTESTED",
+   "e1": "web:20",
+   "e2": "db:10",
+   "expected_class": "CONTESTED",
+   "expected_order": null,
+   "true_order": "e1<e2",
+   "naive_observed_order": "e1<e2",
+   "naive_is_correct": true
+  },
+  {
+   "label": "One-sided anchor settles forward: app handles REQ-103 before edge heartbeat",
+   "intent": "SETTLED",
+   "e1": "app:3",
+   "e2": "edge:4",
+   "expected_class": "SETTLED",
+   "expected_order": "e1<e2",
+   "true_order": "e1<e2",
+   "naive_observed_order": "e2<e1",
+   "naive_is_correct": false
+  },
+  {
+   "label": "One-sided anchor cannot settle backward: edge heartbeat vs app handles REQ-103",
+   "intent": "CONTESTED",
+   "e1": "edge:1",
+   "e2": "app:3",
+   "expected_class": "CONTESTED",
+   "expected_order": null,
+   "true_order": "e1<e2",
+   "naive_observed_order": "e1<e2",
+   "naive_is_correct": true
+  },
+  {
+   "label": "Disconnected source: VPN login vs web receives REQ-103",
+   "intent": "UNDECIDABLE",
+   "e1": "vpn:1",
+   "e2": "web:6",
+   "expected_class": "UNDECIDABLE",
+   "expected_order": null,
+   "true_order": "e1<e2",
+   "naive_observed_order": "e2<e1",
+   "naive_is_correct": false
+  },
+  {
+   "label": "Disconnected source: VPN login vs db checkpoint",
+   "intent": "UNDECIDABLE",
+   "e1": "vpn:3",
+   "e2": "db:7",
+   "expected_class": "UNDECIDABLE",
+   "expected_order": null,
+   "true_order": "e1<e2",
+   "naive_observed_order": "e1<e2",
+   "naive_is_correct": true
+  },
+  {
+   "label": "Same clock inside disconnected source: VPN login then logout",
+   "intent": "SETTLED",
+   "e1": "vpn:1",
+   "e2": "vpn:4",
+   "expected_class": "SETTLED",
+   "expected_order": "e1<e2",
+   "true_order": "e1<e2",
+   "naive_observed_order": "e1<e2",
+   "naive_is_correct": true
+  },
+  {
+   "label": "Tightest anchor: web:2 vs db:1 (ordered but simultaneity not excluded)",
+   "intent": "BOUNDARY",
+   "e1": "web:2",
+   "e2": "db:1",
+   "expected_class": "BOUNDARY",
+   "expected_order": "e2<=e1",
+   "true_order": "e2<e1",
+   "naive_observed_order": "e1<e2",
+   "naive_is_correct": false
+  }
+ ]
+}

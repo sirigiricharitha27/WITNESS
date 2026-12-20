@@ -1,0 +1,494 @@
+{
+ "true_offset_ms": {
+  "web": 0,
+  "app": 12000,
+  "db": 45000,
+  "edge": -20000,
+  "vpn": 7000
+ },
+ "app_step": {
+  "at_true_ms_after_base": 64000,
+  "jump_ms": 30000
+ },
+ "base_ms": 1796461200000,
+ "planted": {
+  "typo_record": "db:8",
+  "malformed_record": "vpn:7",
+  "step_records": [
+   "app:12",
+   "app:13",
+   "app:14"
+  ]
+ },
+ "events": {
+  "web:1": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-101",
+   "true_ms": 1796461200000,
+   "observed_ms": 1796461200000
+  },
+  "web:2": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-101",
+   "true_ms": 1796461201000,
+   "observed_ms": 1796461201000
+  },
+  "web:3": {
+   "source": "web",
+   "event": "HEALTH_CHECK",
+   "req": "",
+   "true_ms": 1796461203500,
+   "observed_ms": 1796461203500
+  },
+  "web:4": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-102",
+   "true_ms": 1796461207000,
+   "observed_ms": 1796461207000
+  },
+  "web:5": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-102",
+   "true_ms": 1796461208230,
+   "observed_ms": 1796461208230
+  },
+  "web:6": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-103",
+   "true_ms": 1796461215000,
+   "observed_ms": 1796461215000
+  },
+  "web:7": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-104",
+   "true_ms": 1796461215300,
+   "observed_ms": 1796461215300
+  },
+  "web:8": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-103",
+   "true_ms": 1796461216350,
+   "observed_ms": 1796461216350
+  },
+  "web:9": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-104",
+   "true_ms": 1796461216500,
+   "observed_ms": 1796461216500
+  },
+  "web:10": {
+   "source": "web",
+   "event": "HEALTH_CHECK",
+   "req": "",
+   "true_ms": 1796461220000,
+   "observed_ms": 1796461220000
+  },
+  "web:11": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-105",
+   "true_ms": 1796461224000,
+   "observed_ms": 1796461224000
+  },
+  "web:12": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-105",
+   "true_ms": 1796461225400,
+   "observed_ms": 1796461225400
+  },
+  "web:13": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-106",
+   "true_ms": 1796461233000,
+   "observed_ms": 1796461233000
+  },
+  "web:14": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-106",
+   "true_ms": 1796461234600,
+   "observed_ms": 1796461234600
+  },
+  "web:15": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-107",
+   "true_ms": 1796461241000,
+   "observed_ms": 1796461241000
+  },
+  "web:16": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-107",
+   "true_ms": 1796461242350,
+   "observed_ms": 1796461242350
+  },
+  "web:17": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-108",
+   "true_ms": 1796461250000,
+   "observed_ms": 1796461250000
+  },
+  "web:18": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-108",
+   "true_ms": 1796461251780,
+   "observed_ms": 1796461251780
+  },
+  "web:19": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-109",
+   "true_ms": 1796461258000,
+   "observed_ms": 1796461258000
+  },
+  "web:20": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-110",
+   "true_ms": 1796461258400,
+   "observed_ms": 1796461258400
+  },
+  "web:21": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-109",
+   "true_ms": 1796461259120,
+   "observed_ms": 1796461259120
+  },
+  "web:22": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-110",
+   "true_ms": 1796461259810,
+   "observed_ms": 1796461259810
+  },
+  "web:23": {
+   "source": "web",
+   "event": "HEALTH_CHECK",
+   "req": "",
+   "true_ms": 1796461262000,
+   "observed_ms": 1796461262000
+  },
+  "web:24": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-111",
+   "true_ms": 1796461267000,
+   "observed_ms": 1796461267000
+  },
+  "web:25": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-111",
+   "true_ms": 1796461268350,
+   "observed_ms": 1796461268350
+  },
+  "web:26": {
+   "source": "web",
+   "event": "REQUEST_RECEIVED",
+   "req": "REQ-112",
+   "true_ms": 1796461275000,
+   "observed_ms": 1796461275000
+  },
+  "web:27": {
+   "source": "web",
+   "event": "RESPONSE_SENT",
+   "req": "REQ-112",
+   "true_ms": 1796461276300,
+   "observed_ms": 1796461276300
+  },
+  "app:1": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-101",
+   "true_ms": 1796461200300,
+   "observed_ms": 1796461212300
+  },
+  "app:2": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-102",
+   "true_ms": 1796461207210,
+   "observed_ms": 1796461219210
+  },
+  "app:3": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-103",
+   "true_ms": 1796461215150,
+   "observed_ms": 1796461227150
+  },
+  "app:4": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-104",
+   "true_ms": 1796461215400,
+   "observed_ms": 1796461227400
+  },
+  "app:5": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-105",
+   "true_ms": 1796461224400,
+   "observed_ms": 1796461236400
+  },
+  "app:6": {
+   "source": "app",
+   "event": "GC_PAUSE",
+   "req": "",
+   "true_ms": 1796461229000,
+   "observed_ms": 1796461241000
+  },
+  "app:7": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-106",
+   "true_ms": 1796461233250,
+   "observed_ms": 1796461245250
+  },
+  "app:8": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-107",
+   "true_ms": 1796461241500,
+   "observed_ms": 1796461253500
+  },
+  "app:9": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-108",
+   "true_ms": 1796461250180,
+   "observed_ms": 1796461262180
+  },
+  "app:10": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-109",
+   "true_ms": 1796461258320,
+   "observed_ms": 1796461270320
+  },
+  "app:11": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-110",
+   "true_ms": 1796461258660,
+   "observed_ms": 1796461270660
+  },
+  "app:12": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-111",
+   "true_ms": 1796461267350,
+   "observed_ms": 1796461309350
+  },
+  "app:13": {
+   "source": "app",
+   "event": "GC_PAUSE",
+   "req": "",
+   "true_ms": 1796461270000,
+   "observed_ms": 1796461312000
+  },
+  "app:14": {
+   "source": "app",
+   "event": "REQUEST_HANDLED",
+   "req": "REQ-112",
+   "true_ms": 1796461275200,
+   "observed_ms": 1796461317200
+  },
+  "db:1": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-101",
+   "true_ms": 1796461200750,
+   "observed_ms": 1796461245750
+  },
+  "db:2": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-102",
+   "true_ms": 1796461207810,
+   "observed_ms": 1796461252810
+  },
+  "db:3": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-104",
+   "true_ms": 1796461215900,
+   "observed_ms": 1796461260900
+  },
+  "db:4": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-103",
+   "true_ms": 1796461216050,
+   "observed_ms": 1796461261050
+  },
+  "db:5": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-105",
+   "true_ms": 1796461224700,
+   "observed_ms": 1796461269700
+  },
+  "db:6": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-106",
+   "true_ms": 1796461234250,
+   "observed_ms": 1796461279250
+  },
+  "db:7": {
+   "source": "db",
+   "event": "CHECKPOINT",
+   "req": "",
+   "true_ms": 1796461236000,
+   "observed_ms": 1796461281000
+  },
+  "db:8": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-107",
+   "true_ms": 1796461241850,
+   "observed_ms": 1796461526850
+  },
+  "db:9": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-108",
+   "true_ms": 1796461250880,
+   "observed_ms": 1796461295880
+  },
+  "db:10": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-109",
+   "true_ms": 1796461258740,
+   "observed_ms": 1796461303740
+  },
+  "db:11": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-110",
+   "true_ms": 1796461259310,
+   "observed_ms": 1796461304310
+  },
+  "db:12": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-111",
+   "true_ms": 1796461267900,
+   "observed_ms": 1796461312900
+  },
+  "db:13": {
+   "source": "db",
+   "event": "CHECKPOINT",
+   "req": "",
+   "true_ms": 1796461270000,
+   "observed_ms": 1796461315000
+  },
+  "db:14": {
+   "source": "db",
+   "event": "QUERY_COMPLETED",
+   "req": "REQ-112",
+   "true_ms": 1796461276000,
+   "observed_ms": 1796461321000
+  },
+  "edge:1": {
+   "source": "edge",
+   "event": "HEARTBEAT",
+   "req": "",
+   "true_ms": 1796461210000,
+   "observed_ms": 1796461190000
+  },
+  "edge:2": {
+   "source": "edge",
+   "event": "PUSH_RECEIVED",
+   "req": "REQ-103",
+   "true_ms": 1796461215950,
+   "observed_ms": 1796461195950
+  },
+  "edge:3": {
+   "source": "edge",
+   "event": "PUSH_RECEIVED",
+   "req": "REQ-105",
+   "true_ms": 1796461225600,
+   "observed_ms": 1796461205600
+  },
+  "edge:4": {
+   "source": "edge",
+   "event": "HEARTBEAT",
+   "req": "",
+   "true_ms": 1796461245000,
+   "observed_ms": 1796461225000
+  },
+  "edge:5": {
+   "source": "edge",
+   "event": "PUSH_RECEIVED",
+   "req": "REQ-109",
+   "true_ms": 1796461258920,
+   "observed_ms": 1796461238920
+  },
+  "edge:6": {
+   "source": "edge",
+   "event": "HEARTBEAT",
+   "req": "",
+   "true_ms": 1796461272000,
+   "observed_ms": 1796461252000
+  },
+  "vpn:1": {
+   "source": "vpn",
+   "event": "LOGIN_SUCCESS",
+   "req": "",
+   "true_ms": 1796461214800,
+   "observed_ms": 1796461221800
+  },
+  "vpn:2": {
+   "source": "vpn",
+   "event": "LOGIN_FAILED",
+   "req": "",
+   "true_ms": 1796461222000,
+   "observed_ms": 1796461229000
+  },
+  "vpn:3": {
+   "source": "vpn",
+   "event": "LOGIN_SUCCESS",
+   "req": "",
+   "true_ms": 1796461222900,
+   "observed_ms": 1796461229900
+  },
+  "vpn:4": {
+   "source": "vpn",
+   "event": "LOGOUT",
+   "req": "",
+   "true_ms": 1796461240000,
+   "observed_ms": 1796461247000
+  },
+  "vpn:5": {
+   "source": "vpn",
+   "event": "LOGIN_SUCCESS",
+   "req": "",
+   "true_ms": 1796461259000,
+   "observed_ms": 1796461266000
+  },
+  "vpn:6": {
+   "source": "vpn",
+   "event": "LOGOUT",
+   "req": "",
+   "true_ms": 1796461274000,
+   "observed_ms": 1796461281000
+  }
+ }
+}

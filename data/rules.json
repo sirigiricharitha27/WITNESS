@@ -1,0 +1,54 @@
+{
+ "default_max_latency_ms": 1500,
+ "note": "max latency is an INVESTIGATOR ASSUMPTION per causal hop, not a discovered fact",
+ "hops": [
+  {
+   "name": "HOP1",
+   "from": [
+    "web",
+    "REQUEST_RECEIVED"
+   ],
+   "to": [
+    "app",
+    "REQUEST_HANDLED"
+   ],
+   "bounded": true
+  },
+  {
+   "name": "HOP2",
+   "from": [
+    "app",
+    "REQUEST_HANDLED"
+   ],
+   "to": [
+    "db",
+    "QUERY_COMPLETED"
+   ],
+   "bounded": true
+  },
+  {
+   "name": "HOP3",
+   "from": [
+    "db",
+    "QUERY_COMPLETED"
+   ],
+   "to": [
+    "web",
+    "RESPONSE_SENT"
+   ],
+   "bounded": true
+  },
+  {
+   "name": "HOP4",
+   "from": [
+    "app",
+    "REQUEST_HANDLED"
+   ],
+   "to": [
+    "edge",
+    "PUSH_RECEIVED"
+   ],
+   "bounded": false
+  }
+ ]
+}

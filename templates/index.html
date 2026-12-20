@@ -1,0 +1,668 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#17131a">
+  <title>WITNESS — Evidence-Constrained Forensic Timeline Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<div class="app-shell" id="appShell">
+  <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+    <div class="sidebar-header">
+      <a class="brand" href="#overview" data-route="overview">
+        <span class="brand-mark">W</span>
+        <span class="brand-text">
+          <strong>WITNESS</strong>
+          <small>FORENSIC TEMPORAL ENGINE</small>
+        </span>
+      </a>
+      <button class="icon-btn sidebar-collapse-btn" id="collapseSidebarBtn" title="Collapse sidebar" aria-label="Toggle sidebar">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      </button>
+    </div>
+
+    <div class="case-pill-box">
+      <span class="pulse-dot" id="sidebarStatusDot"></span>
+      <div class="case-pill-info">
+        <span class="micro-label">ACTIVE CASE</span>
+        <strong id="sidebarCaseId">CASE-WITNESS-001</strong>
+      </div>
+      <span class="badge-chip neutral">FOR02</span>
+    </div>
+
+    <nav class="sidebar-nav">
+      <div class="nav-group">
+        <a class="nav-item active" href="#overview" data-route="overview" data-section="Workspace" data-title="Overview">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+          <span class="nav-text">Overview</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">INVESTIGATIONS</div>
+        <a class="nav-item" href="#sources" data-route="sources" data-section="Investigations" data-title="Evidence Sources">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.66 3.58 3 8 3s8-1.34 8-3V5"/><path d="M4 12c0 1.66 3.58 3 8 3s8-1.34 8-3"/></svg>
+          <span class="nav-text">Evidence Sources</span>
+          <span class="nav-counter" id="navSourceCount">5</span>
+        </a>
+        <a class="nav-item" href="#timeline" data-route="timeline" data-section="Investigations" data-title="Event Timeline">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 6h18M3 12h18M3 18h18"/><circle cx="8" cy="6" r="2" fill="currentColor"/><circle cx="15" cy="12" r="2" fill="currentColor"/><circle cx="11" cy="18" r="2" fill="currentColor"/></svg>
+          <span class="nav-text">Event Timeline</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">CLOCK ANALYSIS</div>
+        <a class="nav-item" href="#offsets" data-route="offsets" data-section="Clock Analysis" data-title="Offset Intervals & Solver">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          <span class="nav-text">Offset Intervals</span>
+        </a>
+        <a class="nav-item" href="#conflicts" data-route="conflicts" data-section="Clock Analysis" data-title="Conflict Diagnosis & Quarantine">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+          <span class="nav-text">Conflict Diagnosis</span>
+          <span class="nav-counter danger hidden" id="navConflictBadge">!</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">CLAIMS & AUDIT</div>
+        <a class="nav-item" href="#claims" data-route="claims" data-section="Claims" data-title="Claim Inspector">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/><path d="M11 8v6M8 11h6"/></svg>
+          <span class="nav-text">Claim Inspector</span>
+        </a>
+        <a class="nav-item" href="#integrity" data-route="integrity" data-section="Evidence Integrity" data-title="SHA-256 Verification">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>
+          <span class="nav-text">SHA-256 Integrity</span>
+        </a>
+      </div>
+
+      <div class="nav-group">
+        <div class="nav-group-label">DEMONSTRATION</div>
+        <a class="nav-item" href="#replay" data-route="replay" data-section="Demonstration" data-title="Investigation Replay">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          <span class="nav-text">Investigation Replay</span>
+        </a>
+        <a class="nav-item" href="#scorecard" data-route="scorecard" data-section="Evaluation" data-title="Scenario Scorecard">
+          <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          <span class="nav-text">Scenario Scorecard</span>
+        </a>
+      </div>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="sandbox-notice">
+        <span class="sandbox-dot"></span>
+        <div>
+          <strong>Synthetic Sandbox</strong>
+          <p>Fictional 5-source case. Local Flask solver. No external telemetry.</p>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="workspace-wrap">
+    <header class="topbar">
+      <div class="topbar-left">
+        <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Open navigation">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+        </button>
+        <div class="breadcrumb" id="breadcrumb">
+          <span class="crumb-root">WITNESS</span>
+          <span class="crumb-sep">/</span>
+          <span class="crumb-section" id="crumbSection">Workspace</span>
+          <span class="crumb-sep">/</span>
+          <strong class="crumb-page" id="crumbPage">Overview</strong>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <div class="state-chip" title="Current investigator-supplied latency assumption">
+          <span class="chip-label">MAX LATENCY</span>
+          <strong class="mono" id="topLatencyChip">1.50 s</strong>
+        </div>
+        <div class="state-chip" title="Records excluded from active constraint model">
+          <span class="chip-label">QUARANTINED</span>
+          <strong class="mono" id="topQuarantineChip">0</strong>
+        </div>
+        <div class="status-pill analyzing" id="topStatusPill">
+          <span class="dot"></span>
+          <span id="topStatusText">ANALYZING</span>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="quickCleanBtn" title="Quarantine known anomalies (db:8 + app:12-14)">
+          Apply Clean Preset
+        </button>
+        <button class="icon-btn" id="refreshBtn" title="Re-run solver">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="view-container">
+      <!-- ==================== VIEW 1: OVERVIEW ==================== -->
+      <section class="view-panel active" id="view-overview" data-view="overview">
+        <div class="hero-card">
+          <div class="hero-content">
+            <div class="eyebrow">DIGITAL FORENSICS · TEMPORAL RECONSTRUCTION</div>
+            <h1>Don't show me the timeline.<br><span>Show me what survives clock doubt.</span></h1>
+            <p class="hero-desc">
+              WITNESS models every log source as an independent witness with an unknown clock offset. Using difference-constraint graphs and Floyd–Warshall shortest paths, it separates provable event orderings from assumptions that collapse under clock uncertainty.
+            </p>
+            <div class="hero-actions">
+              <button class="btn btn-primary" data-goto="timeline">Open Event Timeline</button>
+              <button class="btn btn-secondary" data-goto="replay">Launch Investigation Replay</button>
+              <button class="btn btn-ghost" data-goto="conflicts" id="heroConflictBtn">Inspect Active Conflict</button>
+            </div>
+          </div>
+          <div class="hero-status-box" id="overviewStatusBox">
+            <div class="status-box-head">
+              <span class="micro-label">SOLVER ENGINE STATUS</span>
+              <span class="badge-chip neutral" id="ovStatusBadge">CHECKING</span>
+            </div>
+            <h3 id="ovStatusTitle">Evaluating temporal constraints…</h3>
+            <p id="ovStatusText">Running Floyd–Warshall over all active cross-source anchors.</p>
+            <div class="status-box-meta">
+              <span>Last run: <strong class="mono" id="ovLastRun">—</strong></span>
+              <span>Reference clock: <strong class="mono" id="ovRefClock">web</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-head"><span>ACTIVE EVIDENCE</span><span class="kpi-tag cyan" id="kpiSourcesTag">5 SOURCES</span></div>
+            <div class="kpi-val mono" id="kpiRecords">—</div>
+            <div class="kpi-sub" id="kpiRecordsSub">Loading ingested logs…</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-head"><span>CAUSAL ANCHORS</span><span class="kpi-tag violet">AUTO-MATCHED</span></div>
+            <div class="kpi-val mono" id="kpiAnchors">—</div>
+            <div class="kpi-sub" id="kpiAnchorsSub">Shared request identifiers</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-head"><span>SETTLED PAIRS</span><span class="kpi-tag emerald">GUARANTEED</span></div>
+            <div class="kpi-val mono" id="kpiSettled">—</div>
+            <div class="kpi-sub" id="kpiSettledSub">Hold under every feasible clock</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-head"><span>CONTESTED / UNDECIDABLE</span><span class="kpi-tag amber">UNCERTAIN</span></div>
+            <div class="kpi-val mono" id="kpiUncertain">—</div>
+            <div class="kpi-sub" id="kpiUncertainSub">Insufficient evidence to prove order</div>
+          </div>
+        </div>
+
+        <div class="section-header-row">
+          <div>
+            <h2>Investigation Workspaces</h2>
+            <p class="muted">Click any module below or in the sidebar to open its dedicated workspace. Every tool runs live against the Python constraint solver.</p>
+          </div>
+        </div>
+
+        <div class="workspace-cards-grid">
+          <article class="launch-card" data-goto="timeline">
+            <div class="launch-icon cyan">⌁</div>
+            <h3>Event Timeline</h3>
+            <p>Multi-lane SVG timeline with Raw Observed vs. Uncertainty Bands mode, zoom, filtering, and click-two-events claim comparison.</p>
+            <span class="launch-link">Open Timeline →</span>
+          </article>
+
+          <article class="launch-card" data-goto="offsets">
+            <div class="launch-icon emerald">◷</div>
+            <h3>Offset Intervals & Joint Sliders</h3>
+            <p>Adjust maximum latency assumptions and pin individual clock offsets with real-time joint feasibility propagation across all 5 sources.</p>
+            <span class="launch-link">Open Clock Solver →</span>
+          </article>
+
+          <article class="launch-card" data-goto="conflicts">
+            <div class="launch-icon crimson">△</div>
+            <h3>Conflict Diagnosis & Quarantine</h3>
+            <p>Inspect negative constraint cycles, single-record typo fixes, and clock-step anomalies. Quarantine or restore records reversibly.</p>
+            <span class="launch-link">Inspect Conflicts →</span>
+          </article>
+
+          <article class="launch-card" data-goto="claims">
+            <div class="launch-icon violet">◈</div>
+            <h3>Claim Inspector</h3>
+            <p>Auditable mathematical proofs for any pair of events: raw records, offset bounds [L, U], true-gap intervals, and shortest-path constraint chains.</p>
+            <span class="launch-link">Inspect Claims →</span>
+          </article>
+
+          <article class="launch-card" data-goto="replay">
+            <div class="launch-icon amber">▶</div>
+            <h3>Investigation Replay</h3>
+            <p>Step-by-step 8-stage playback showing how WITNESS progresses from raw logs and contradictions to a verified survival report.</p>
+            <span class="launch-link">Start Replay →</span>
+          </article>
+
+          <article class="launch-card" data-goto="scorecard">
+            <div class="launch-icon mauve">✓</div>
+            <h3>Scenario Scorecard</h3>
+            <p>Live validation against the independent LP ground-truth answer sheet, highlighting where naive timestamp sorting fails.</p>
+            <span class="launch-link">View Scorecard →</span>
+          </article>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 2: EVIDENCE SOURCES ==================== -->
+      <section class="view-panel" id="view-sources" data-view="sources">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">INVESTIGATIONS · INDEPENDENT WITNESSES</span>
+            <h2>Evidence Sources</h2>
+            <p class="muted">Every log file is treated as an independent witness with its own format, timezone, and unknown clock offset. Distrusting a source quarantines all its records reversibly.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-ghost" id="restoreAllSourcesBtn">Restore All Quarantined</button>
+          </div>
+        </div>
+
+        <div class="sources-grid" id="sourcesCardsGrid"></div>
+
+        <div class="panel-card mt-20">
+          <div class="panel-head">
+            <div>
+              <h3>Rejected / Unparseable Records</h3>
+              <p class="muted">WITNESS never guesses ambiguous or malformed timestamps. Rejected records are preserved here for manual review.</p>
+            </div>
+            <span class="badge-chip amber" id="rejectedCountBadge">0 REJECTED</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Record ID</th>
+                  <th>Source</th>
+                  <th>Row #</th>
+                  <th>Reason Rejected</th>
+                  <th>Original Payload</th>
+                </tr>
+              </thead>
+              <tbody id="rejectedTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 3: EVENT TIMELINE ==================== -->
+      <section class="view-panel" id="view-timeline" data-view="timeline">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">INVESTIGATIONS · MULTI-LANE RECONSTRUCTION</span>
+            <h2>Interactive Event Timeline</h2>
+            <p class="muted">Compare raw observed timestamps against uncertainty-adjusted feasible time bands. Click any two events to compare them in the Claim Inspector.</p>
+          </div>
+          <div class="page-head-actions">
+            <div class="segmented" id="timelineModeToggle" role="group" aria-label="Timeline display mode">
+              <button class="seg-btn active" data-mode="uncertainty">Uncertainty Bands</button>
+              <button class="seg-btn" data-mode="raw">Raw Observed</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="toolbar-card">
+          <div class="toolbar-group">
+            <label class="field-inline">
+              <span>Source</span>
+              <select id="tlSourceFilter">
+                <option value="all">All Sources (5)</option>
+              </select>
+            </label>
+            <label class="field-inline">
+              <span>Search</span>
+              <input type="text" id="tlSearchInput" placeholder="Filter by ID, event, or REQ-105…">
+            </label>
+            <label class="field-inline">
+              <span>Zoom</span>
+              <input type="range" id="tlZoomSlider" min="1" max="4" step="0.25" value="1">
+              <span class="mono" id="tlZoomLabel">1.0×</span>
+            </label>
+          </div>
+          <div class="toolbar-group">
+            <div class="selection-pill" id="tlSelectionStatus">Select 2 events to inspect claim</div>
+            <button class="btn btn-primary btn-sm hidden" id="tlInspectPairBtn">Inspect Pair →</button>
+            <button class="btn btn-ghost btn-sm hidden" id="tlClearSelBtn">Clear</button>
+          </div>
+        </div>
+
+        <div class="panel-card timeline-stage-card">
+          <div class="timeline-legend">
+            <span><i class="swatch web"></i> Web Gateway (Ref)</span>
+            <span><i class="swatch app"></i> App Server</span>
+            <span><i class="swatch db"></i> Database Audit</span>
+            <span><i class="swatch edge"></i> Edge Agent (One-sided)</span>
+            <span><i class="swatch vpn"></i> VPN Gateway (Unanchored)</span>
+            <span class="legend-sep">|</span>
+            <span><i class="swatch band"></i> Feasible Time Band</span>
+            <span><i class="swatch quar"></i> Quarantined</span>
+          </div>
+          <div class="timeline-scroll" id="timelineSvgContainer"></div>
+        </div>
+
+        <div class="panel-card mt-20">
+          <div class="panel-head">
+            <div>
+              <h3>Event Ledger</h3>
+              <p class="muted">Click any row to select it for Claim Inspector, or quarantine/restore individual records directly.</p>
+            </div>
+            <span class="badge-chip neutral" id="ledgerCountBadge">0 EVENTS</span>
+          </div>
+          <div class="table-wrap max-h-360">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Source</th>
+                  <th>Event</th>
+                  <th>Request ID</th>
+                  <th>Original Timestamp</th>
+                  <th>Normalized UTC</th>
+                  <th>Status</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="eventLedgerBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 4: OFFSET INTERVALS & SOLVER ==================== -->
+      <section class="view-panel" id="view-offsets" data-view="offsets">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">CLOCK ANALYSIS · DIFFERENCE CONSTRAINTS & FLOYD–WARSHALL</span>
+            <h2>Offset Intervals & Joint Sliders</h2>
+            <p class="muted">Test how maximum request latency assumptions and pinned clock offsets propagate across the entire constraint graph.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-ghost" id="resetSlidersBtn">Reset Pins & Latency</button>
+          </div>
+        </div>
+
+        <div class="two-col-grid">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Maximum Plausible Request Latency</h3>
+                <p class="muted">Bounded causal hops enforce <code class="mono">0 ≤ true(to) − true(from) ≤ L</code>.</p>
+              </div>
+              <span class="badge-chip amber">ASSUMPTION</span>
+            </div>
+            <div class="assumption-callout">
+              <strong>Investigator-Supplied Assumption:</strong> Maximum latency is <em>not</em> discovered by the algorithm. Narrowing it tightens offset bounds (and may expose contradictions); widening it loosens bounds and can turn Settled claims into Contested.
+            </div>
+            <div class="slider-hero">
+              <div class="slider-hero-top">
+                <span class="micro-label">CURRENT LATENCY BOUND (L)</span>
+                <strong class="mono big-num" id="latencyDisplay">1.50 s <small>(1500 ms)</small></strong>
+              </div>
+              <input type="range" id="latencySlider" min="200" max="30000" step="100" value="1500" class="styled-range">
+              <div class="range-ticks mono">
+                <span>0.2 s</span>
+                <span>1.5 s (default)</span>
+                <span>10 s</span>
+                <span>20 s</span>
+                <span>30 s</span>
+              </div>
+            </div>
+            <div class="preset-row">
+              <span class="micro-label">QUICK TESTS:</span>
+              <button class="btn btn-ghost btn-xs" data-latency="300">0.3 s (Too Tight)</button>
+              <button class="btn btn-ghost btn-xs" data-latency="1000">1.0 s (Tight)</button>
+              <button class="btn btn-ghost btn-xs" data-latency="1500">1.5 s (Default)</button>
+              <button class="btn btn-ghost btn-xs" data-latency="15000">15 s (Wide)</button>
+            </div>
+            <div class="delta-strip" id="latencyDeltaStrip">Adjust latency to observe live claim classification deltas.</div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Joint Constraint Feasibility</h3>
+                <p class="muted">A value inside one source's marginal interval can still violate joint constraints with another pinned source.</p>
+              </div>
+              <span class="badge-chip neutral" id="pinFeasibilityBadge">—</span>
+            </div>
+            <div id="pinFeedbackBox" class="pin-feedback-box">
+              Pin one or more source offsets below to validate joint feasibility via <code class="mono">POST /api/pin</code>.
+            </div>
+            <div class="class-breakdown-mini" id="offsetClassCounts"></div>
+          </div>
+        </div>
+
+        <div class="panel-card mt-20">
+          <div class="panel-head">
+            <div>
+              <h3>Feasible Clock-Offset Intervals (Relative to Reference: <span class="mono" id="offsetRefLabel">web</span>)</h3>
+              <p class="muted">Observed time = True time + Offset (<code class="mono">o_s</code>). Positive offset means the source clock runs ahead of the reference.</p>
+            </div>
+          </div>
+          <div id="offsetSlidersContainer" class="offset-sliders-list"></div>
+        </div>
+
+        <div class="panel-card mt-20">
+          <div class="panel-head">
+            <div>
+              <h3>Active Difference-Constraint Graph Edges</h3>
+              <p class="muted">Exact directed inequalities <code class="mono">o_v − o_u ≤ w</code> fed into Floyd–Warshall.</p>
+            </div>
+            <span class="badge-chip neutral" id="edgeCountBadge">0 EDGES</span>
+          </div>
+          <div class="table-wrap max-h-320">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Hop</th>
+                  <th>Request</th>
+                  <th>Constraint (o_v − o_u ≤ w)</th>
+                  <th>Kind</th>
+                  <th>Source Records</th>
+                  <th>Forensic Basis</th>
+                </tr>
+              </thead>
+              <tbody id="edgesTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 5: CONFLICT DIAGNOSIS & QUARANTINE ==================== -->
+      <section class="view-panel" id="view-conflicts" data-view="conflicts">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">CLOCK ANALYSIS · NEGATIVE CYCLES & REVERSIBLE EXCLUSION</span>
+            <h2>Conflict Diagnosis & Reversible Quarantine</h2>
+            <p class="muted">When no clock assignment satisfies all evidence, WITNESS reports the exact negative cycle and lets you quarantine suspicious records without deleting them.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-primary btn-sm" id="applyCleanQuarantineBtn">Quarantine Known Anomalies (db:8, app:12–14)</button>
+            <button class="btn btn-ghost btn-sm" id="clearAllQuarantineBtn">Restore All Records</button>
+          </div>
+        </div>
+
+        <div id="conflictDiagnosisPanel" class="panel-card"></div>
+
+        <div class="two-col-grid mt-20">
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Quarantined Records</h3>
+                <p class="muted">Excluded from the active solver model, preserved intact in evidence storage.</p>
+              </div>
+              <span class="badge-chip amber" id="quarantineListBadge">0 QUARANTINED</span>
+            </div>
+            <div id="quarantinedListContainer"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-head">
+              <div>
+                <h3>Quarantine Audit Log</h3>
+                <p class="muted">Every exclusion and restoration action is logged for reproducibility.</p>
+              </div>
+            </div>
+            <div id="quarantineAuditLog" class="audit-log-list">
+              <div class="empty-mini">No quarantine actions taken yet in this session.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 6: CLAIM INSPECTOR ==================== -->
+      <section class="view-panel" id="view-claims" data-view="claims">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">CLAIMS · REPRODUCIBLE MATHEMATICAL PROOF</span>
+            <h2>Claim Inspector</h2>
+            <p class="muted">Select any two events to evaluate whether Event A strictly precedes Event B across every feasible clock configuration.</p>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="claim-picker-row">
+            <div class="picker-col">
+              <label class="micro-label" for="claimE1">EVENT A (e1)</label>
+              <select id="claimE1" class="select-lg"></select>
+            </div>
+            <div class="picker-vs">vs.</div>
+            <div class="picker-col">
+              <label class="micro-label" for="claimE2">EVENT B (e2)</label>
+              <select id="claimE2" class="select-lg"></select>
+            </div>
+            <div class="picker-action">
+              <button class="btn btn-primary" id="runClassifyBtn">Evaluate Claim</button>
+            </div>
+          </div>
+
+          <div class="curated-claims-bar">
+            <span class="micro-label">FEATURED FORENSIC CLAIMS:</span>
+            <button class="btn btn-ghost btn-xs" data-pair="web:13,app:5">Naive Order Wrong (Settled)</button>
+            <button class="btn btn-ghost btn-xs" data-pair="app:3,web:7">Overlapping Requests (Contested)</button>
+            <button class="btn btn-ghost btn-xs" data-pair="app:3,edge:4">One-Sided Forward (Settled)</button>
+            <button class="btn btn-ghost btn-xs" data-pair="edge:1,app:3">One-Sided Backward (Contested)</button>
+            <button class="btn btn-ghost btn-xs" data-pair="vpn:1,web:6">Disconnected Source (Undecidable)</button>
+            <button class="btn btn-ghost btn-xs" data-pair="vpn:1,vpn:4">Same Clock (Settled)</button>
+            <button class="btn btn-ghost btn-xs" data-pair="web:2,db:1">Tightest Anchor (Boundary)</button>
+          </div>
+        </div>
+
+        <div id="claimResultContainer" class="mt-20">
+          <div class="panel-card empty-state-card">
+            <h3>Select two events and click Evaluate Claim</h3>
+            <p class="muted">WITNESS will compute the exact feasible interval for <code class="mono">true(B) − true(A) = d − (o_B − o_A)</code> and display the full evidence chain.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 7: SHA-256 INTEGRITY ==================== -->
+      <section class="view-panel" id="view-integrity" data-view="integrity">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">EVIDENCE INTEGRITY · CRYPTOGRAPHIC HASH VERIFICATION</span>
+            <h2>SHA-256 Verification</h2>
+            <p class="muted">Verify that ingested evidence files match their startup SHA-256 digests without silent modification.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-primary" id="reverifyHashesBtn">Re-Verify All Files Now</button>
+          </div>
+        </div>
+
+        <div class="integrity-banner" id="integrityBanner">
+          <div class="integrity-icon">✓</div>
+          <div>
+            <strong id="integrityTitle">Startup SHA-256 Snapshot Recorded</strong>
+            <p id="integrityNote">A matching hash confirms byte consistency since server startup only; it does not independently prove file origin or legal authenticity.</p>
+          </div>
+          <span class="badge-chip emerald" id="integrityStatusBadge">VERIFIED</span>
+        </div>
+
+        <div class="panel-card mt-20">
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Evidence File</th>
+                  <th>Startup SHA-256 Digest</th>
+                  <th>Latest Re-Verification</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody id="integrityTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 8: INVESTIGATION REPLAY ==================== -->
+      <section class="view-panel" id="view-replay" data-view="replay">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">DEMONSTRATION · STEP-BY-STEP RECONSTRUCTION PLAYBACK</span>
+            <h2>Investigation Replay</h2>
+            <p class="muted">Walk through all 8 stages of the WITNESS solver pipeline—computed live from the backend constraint engine.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-ghost btn-sm" id="replayPrevBtn">← Previous</button>
+            <button class="btn btn-primary btn-sm" id="replayPlayBtn">▶ Auto-Play</button>
+            <button class="btn btn-ghost btn-sm" id="replayNextBtn">Next →</button>
+          </div>
+        </div>
+
+        <div class="replay-stepper" id="replayStepper"></div>
+
+        <div class="panel-card mt-20" id="replayStageCard">
+          <div class="empty-state-card">Loading live investigation replay stages…</div>
+        </div>
+      </section>
+
+      <!-- ==================== VIEW 9: EVALUATION SCORECARD ==================== -->
+      <section class="view-panel" id="view-scorecard" data-view="scorecard">
+        <div class="page-head">
+          <div>
+            <span class="eyebrow">EVALUATION · INDEPENDENT LP GROUND-TRUTH VALIDATION</span>
+            <h2>Scenario Scorecard</h2>
+            <p class="muted">Live comparison of WITNESS classifications against the independently computed linear-programming answer sheet.</p>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-primary btn-sm" id="rerunScorecardBtn">Re-Run Validation</button>
+          </div>
+        </div>
+
+        <div class="kpi-grid" id="scorecardKpis"></div>
+
+        <div class="panel-card mt-20">
+          <div class="panel-head">
+            <div>
+              <h3>Ground-Truth Claim Verification</h3>
+              <p class="muted" id="scorecardNote">Validation against the bundled synthetic answer sheet.</p>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Forensic Claim</th>
+                  <th>Event Pair</th>
+                  <th>Naive Timestamp Order</th>
+                  <th>WITNESS Result</th>
+                  <th>Expected Ground Truth</th>
+                  <th>Check</th>
+                </tr>
+              </thead>
+              <tbody id="scorecardTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

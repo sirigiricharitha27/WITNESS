@@ -1,0 +1,56 @@
+{
+ "case": "CASE-WITNESS-001 (FICTIONAL, synthetic data only)",
+ "sources": [
+  {
+   "id": "web",
+   "label": "Web gateway",
+   "file": "web_gateway.csv",
+   "kind": "csv",
+   "time_field": "timestamp",
+   "time_format": "iso8601",
+   "event_field": "event",
+   "request_field": "request_id"
+  },
+  {
+   "id": "app",
+   "label": "App server",
+   "file": "app_server.json",
+   "kind": "json",
+   "time_field": "ts",
+   "time_format": "epoch_seconds",
+   "event_field": "evt",
+   "request_field": "req"
+  },
+  {
+   "id": "db",
+   "label": "Database audit",
+   "file": "db_audit.csv",
+   "kind": "csv",
+   "time_field": "ts_local",
+   "time_format": "%d-%m-%Y %H:%M:%S.%f",
+   "assumed_utc_offset_minutes": 330,
+   "event_field": "action",
+   "request_field": "request_ref"
+  },
+  {
+   "id": "edge",
+   "label": "Edge agent",
+   "file": "edge_agent.json",
+   "kind": "json",
+   "time_field": "time",
+   "time_format": "iso8601",
+   "event_field": "kind",
+   "request_field": "req_id"
+  },
+  {
+   "id": "vpn",
+   "label": "VPN gateway",
+   "file": "vpn_gateway.csv",
+   "kind": "csv",
+   "time_field": "epoch_ms",
+   "time_format": "epoch_millis",
+   "event_field": "event",
+   "request_field": null
+  }
+ ]
+}
